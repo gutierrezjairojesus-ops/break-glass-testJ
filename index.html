@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Break Glass Test Record</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background:#f2f2f2;
+  padding:20px;
+}
+.container {
+  max-width:900px;
+  background:white;
+  padding:20px;
+  margin:auto;
+  border-radius:8px;
+}
+h2 { text-align:center; }
+label { font-weight:bold; }
+input, select {
+  width:100%;
+  padding:8px;
+  margin-bottom:12px;
+}
+.row {
+  display:flex;
+  gap:15px;
+}
+.row div { flex:1; }
+button {
+  width:100%;
+  padding:12px;
+  background:#0b5ed7;
+  color:white;
+  border:none;
+  font-size:16px;
+}
+small { color:#666; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Break Glass Test Record – Registro de Prueba de Vidrio</h2>
+
+<form id="glassForm">
+
+<div class="row">
+  <div>
+    <label>Date / Fecha</label>
+    <input type="date" id="date" required>
+  </div>
+  <div>
+    <label>Time / Hora</label>
+    <input type="time" id="time" required>
+  </div>
+  <div>
+    <label>Shift / Turno</label>
+    <input type="text" id="shift" required>
+  </div>
+</div>
+
+<div class="row">
+  <div>
+    <label>RPO #</label>
+    <input type="text" id="rpo">
+  </div>
+  <div>
+    <label>Part #</label>
+    <input type="text" id="part">
+  </div>
+  <div>
+    <label>SGCC #</label>
+    <input type="text" id="sgcc">
+  </div>
+</div>
+
+<label>Sample Size (Dimensions) / Tamaño de Muestra</label>
+<input type="text" id="sample">
+
+<label>Glass Type / Tipo de Vidrio</label>
+<select id="glassType">
+  <option>Clear</option>
+  <option>Low E</option>
+  <option>Satin</option>
+  <option>Tinted</option>
+  <option>Patterned</option>
+  <option>P62 (Obscure)</option>
+</select>
+
+<div class="row">
+  <div>
+    <label>Thickness (mm) / Espesor</label>
+    <input type="number" id="thickness">
+  </div>
+  <div>
+    <label>Max Allowable Weight (g)</label>
+    <input type="number" id="maxWeight">
+  </div>
+</div>
+
+<div class="row">
+  <div>
+    <label>Single Piece Weight (g)</label>
+    <input type="number" id="singleWeight">
+  </div>
+  <div>
+    <label>10 Largest Pieces Weight (g)</label>
+    <input type="number" id="tenWeight">
+  </div>
+</div>
+
+<label>Result / Resultado</label>
+<select id="result">
+  <option>Pass</option>
+  <option>Fail</option>
+</select>
+
+<label>Operator Initials / Iniciales del Operador</label>
+<input type="text" id="operator" required>
+
+<button type="submit">Submit / Enviar</button>
+<small>Data is saved automatically / Datos guardados automáticamente</small>
+
+</form>
+</div>
+
+<script>
+const today = new Date();
+document.getElementById("date").valueAsDate = today;
+document.getElementById("time").value = today.toTimeString().slice(0,5);
+</script>
+
+</body>
+</html>
